@@ -48,7 +48,7 @@ fun WelcomeScreen(navController: NavController) {
                     text = "Ado-pet",
                     fontFamily = MoreSugarFontFamily,
                     fontSize = 26.sp,
-                    fontWeight = FontWeight.Bold,
+                    fontWeight = FontWeight.Normal,
                     color = DarkOrange
                 )
             }
