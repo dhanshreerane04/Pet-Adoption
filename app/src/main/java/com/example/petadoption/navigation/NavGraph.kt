@@ -39,8 +39,14 @@ fun NavGraph() {
             val category = backStackEntry.arguments?.getString("category")
             PetListScreen(category = category)
         }
-        composable(Routes.DETAILS) {
-            DetailsScreen()
+        composable(
+            route = Routes.DETAILS,
+            arguments = listOf(navArgument("petId") { type = NavType.IntType })
+        ) { backStackEntry ->
+            val petId = backStackEntry.arguments?.getInt("petId")
+            DetailsScreen(petId = petId)
         }
+    }
+}
     }
 }

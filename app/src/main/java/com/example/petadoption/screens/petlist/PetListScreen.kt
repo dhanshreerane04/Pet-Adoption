@@ -1,6 +1,7 @@
 package com.example.petadoption.screens.petlist
 
 import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
@@ -16,21 +17,15 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
+import androidx.navigation.NavController
+import com.example.petadoption.data.dummyPets
 import com.example.petadoption.data.Pet
+import com.example.petadoption.navigation.Routes
 import com.example.petadoption.ui.theme.BoxOrange
 import com.example.petadoption.ui.theme.CardBackground
 
-// Dummy data for pets
-val dummyPets = listOf(
-    Pet(1, "Buddy", "Dog", "Golden Retriever", 2, "Male", "Friendly and playful", ""),
-    Pet(2, "Lucy", "Cat", "Siamese", 1, "Female", "Loves to cuddle", ""),
-    Pet(3, "Max", "Dog", "German Shepherd", 3, "Male", "Loyal and protective", ""),
-    Pet(4, "Misty", "Cat", "Persian", 2, "Female", "Calm and gentle", ""),
-    Pet(5, "Charlie", "Dog", "Beagle", 1, "Male", "Curious and energetic", "")
-)
-
 @Composable
-fun PetListScreen(category: String?) {
+fun PetListScreen(category: String?, navController: NavController) {
     Column(
         modifier = Modifier
             .fillMaxSize()
@@ -45,16 +40,18 @@ fun PetListScreen(category: String?) {
             verticalArrangement = Arrangement.spacedBy(16.dp)
         ) {
             items(dummyPets) { pet ->
-                PetListItem(pet = pet)
+                PetListItem(pet = pet, navController = navController)
             }
         }
     }
 }
 
 @Composable
-fun PetListItem(pet: Pet) {
+fun PetListItem(pet: Pet, navController: NavController) {
     Card(
-        modifier = Modifier.fillMaxWidth(),
+        modifier = Modifier
+            .fillMaxWidth()
+            .clickable { navController.navigate(Routes.DETAILS.replace("{petId}", pet.id.toString())) },
         shape = RoundedCornerShape(8.dp),
         elevation = CardDefaults.cardElevation(defaultElevation = 4.dp),
         colors = CardDefaults.cardColors(containerColor = CardBackground)
