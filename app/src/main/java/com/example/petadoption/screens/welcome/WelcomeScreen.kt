@@ -22,10 +22,10 @@ import androidx.compose.ui.unit.sp
 import androidx.navigation.NavController
 import com.example.petadoption.R
 import com.example.petadoption.navigation.Routes
+import com.example.petadoption.ui.theme.BoxOrange
 import com.example.petadoption.ui.theme.DarkOrange
 import com.example.petadoption.ui.theme.LightBlueGray
 import com.example.petadoption.ui.theme.MoreSugarFontFamily
-import com.example.petadoption.ui.theme.OrangePrimary
 
 @Composable
 fun WelcomeScreen(navController: NavController) {
@@ -59,7 +59,7 @@ fun WelcomeScreen(navController: NavController) {
                     .align(Alignment.Center)
                     .size(520.dp)
                    // .clip(RoundedCornerShape(16.dp))
-                    .background(DarkOrange)
+                    .background(BoxOrange)
                     .padding(70.dp),
                 contentAlignment = Alignment.Center
             ) {
