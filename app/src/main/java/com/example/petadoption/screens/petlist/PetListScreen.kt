@@ -76,15 +76,22 @@ fun PetListItem(pet: Pet, navController: NavController) {
             modifier = Modifier.padding(12.dp),
             verticalAlignment = Alignment.CenterVertically
         ) {
-            // Pet image
-            Image(
-                painter = painterResource(id = pet.imageUrl),
-                contentDescription = pet.name,
+            // Pet image container
+            Box(
                 modifier = Modifier
-                    .size(70.dp)
+                    .size(80.dp) // Size of the container box
                     .clip(RoundedCornerShape(8.dp))
                     .background(BoxOrange)
-            )
+                    .padding(8.dp), // Padding inside the box for the image
+                contentAlignment = Alignment.Center
+            ) {
+                Image(
+                    painter = painterResource(id = pet.imageUrl),
+                    contentDescription = pet.name,
+                    modifier = Modifier.fillMaxSize(), // Image fills the padded box
+                    contentScale = ContentScale.Fit // Scale image to fit
+                )
+            }
             
             Spacer(modifier = Modifier.width(16.dp))
             
