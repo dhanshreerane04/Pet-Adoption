@@ -99,5 +99,4 @@ fun WelcomeScreen(navController: NavController) {
                 }
             }
         }
-    }
 }
