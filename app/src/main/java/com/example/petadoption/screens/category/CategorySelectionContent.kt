@@ -1,4 +1,4 @@
-package com.example.petadoption.screens.home
+package com.example.petadoption.screens.category
 
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
@@ -23,7 +23,7 @@ import com.example.petadoption.ui.theme.DarkOrange
 import com.example.petadoption.ui.theme.MoreSugarFontFamily
 
 @Composable
-fun HomeScreen(navController: NavController) {
+fun CategorySelectionContent(navController: NavController) {
     Column(
         modifier = Modifier
             .fillMaxSize()
