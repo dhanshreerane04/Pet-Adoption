@@ -8,5 +8,5 @@ data class Pet(
     val age: Int,
     val gender: String,
     val description: String,
-    val imageUrl: String
+    val imageUrl: Int
 )

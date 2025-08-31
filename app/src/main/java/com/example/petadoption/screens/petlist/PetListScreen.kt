@@ -1,5 +1,6 @@
 package com.example.petadoption.screens.petlist
 
+import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
@@ -15,6 +16,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.navigation.NavController
@@ -26,6 +28,8 @@ import com.example.petadoption.ui.theme.CardBackground
 
 @Composable
 fun PetListScreen(category: String?, navController: NavController) {
+    val filteredPets = dummyPets.filter { it.species.equals(category, ignoreCase = true) }
+
     Column(
         modifier = Modifier
             .fillMaxSize()
@@ -39,7 +43,7 @@ fun PetListScreen(category: String?, navController: NavController) {
         LazyColumn(
             verticalArrangement = Arrangement.spacedBy(16.dp)
         ) {
-            items(dummyPets) { pet ->
+            items(filteredPets) { pet ->
                 PetListItem(pet = pet, navController = navController)
             }
         }
@@ -60,8 +64,10 @@ fun PetListItem(pet: Pet, navController: NavController) {
             modifier = Modifier.padding(12.dp),
             verticalAlignment = Alignment.CenterVertically
         ) {
-            // Placeholder for pet image
-            Box(
+            // Pet image
+            Image(
+                painter = painterResource(id = pet.imageUrl),
+                contentDescription = pet.name,
                 modifier = Modifier
                     .size(80.dp)
                     .clip(RoundedCornerShape(8.dp))
