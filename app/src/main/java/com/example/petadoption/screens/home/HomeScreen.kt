@@ -77,7 +77,7 @@ fun CategoryCard(text: String, imageRes: Int, navController: NavController) {
             text = text,
             fontSize = 22.sp,
             fontFamily = MoreSugarFontFamily,
-            fontWeight = FontWeight.Bold,
+            fontWeight = FontWeight.Normal,
             color = Color.White
         )
     }
