@@ -6,6 +6,7 @@ import androidx.compose.ui.graphics.Color
 val OrangePrimary = Color(0xFFC96F43)
 val DarkOrange = Color(0xFF9A5A3A)
 val BoxOrange = Color(0xFFBF592B)
+val CardBackground = Color(0xFFEDBEA4)
 val LightBlueGray = Color(0xFFE8F0F2)
 val WhiteText = Color(0xFFFFFFFF)
 val DarkText = Color(0xFF2C2C2C)

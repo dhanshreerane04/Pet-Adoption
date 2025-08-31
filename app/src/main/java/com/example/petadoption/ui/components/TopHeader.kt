@@ -6,7 +6,6 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
-import androidx.compose.ui.Modifier.offset
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
@@ -18,6 +17,7 @@ import androidx.compose.ui.unit.sp
 import com.example.petadoption.R
 import com.example.petadoption.ui.theme.DarkOrange
 import com.example.petadoption.ui.theme.MoreSugarFontFamily
+import androidx.compose.foundation.layout.offset
 
 @Composable
 fun TopHeader() {
@@ -28,7 +28,7 @@ fun TopHeader() {
         Image(
             painter = painterResource(id = R.drawable.app_logo),
             contentDescription = "App Logo",
-            modifier = Modifier.size(70.dp).offset(x = 0.dp, y = 0.dp)
+            modifier = Modifier.size(70.dp).offset(x = -15.dp, y = 10.dp)
         )
         Spacer(modifier = Modifier.width(8.dp))
         Text(
@@ -36,7 +36,8 @@ fun TopHeader() {
             fontFamily = MoreSugarFontFamily,
             fontSize = 26.sp,
             fontWeight = FontWeight.Normal,
-            color = DarkOrange
+            color = DarkOrange,
+            modifier = Modifier.offset(x = -20.dp, y = 10.dp)
         )
     }
 }

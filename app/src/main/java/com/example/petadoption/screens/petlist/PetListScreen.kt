@@ -17,6 +17,8 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import com.example.petadoption.data.Pet
+import com.example.petadoption.ui.theme.BoxOrange
+import com.example.petadoption.ui.theme.CardBackground
 
 // Dummy data for pets
 val dummyPets = listOf(
@@ -54,7 +56,8 @@ fun PetListItem(pet: Pet) {
     Card(
         modifier = Modifier.fillMaxWidth(),
         shape = RoundedCornerShape(8.dp),
-        elevation = CardDefaults.cardElevation(defaultElevation = 4.dp)
+        elevation = CardDefaults.cardElevation(defaultElevation = 4.dp),
+        colors = CardDefaults.cardColors(containerColor = CardBackground)
     ) {
         Row(
             modifier = Modifier.padding(12.dp),
@@ -65,7 +68,7 @@ fun PetListItem(pet: Pet) {
                 modifier = Modifier
                     .size(80.dp)
                     .clip(RoundedCornerShape(8.dp))
-                    .background(MaterialTheme.colorScheme.secondaryContainer)
+                    .background(BoxOrange)
             )
             
             Spacer(modifier = Modifier.width(16.dp))
