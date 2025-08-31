@@ -73,8 +73,9 @@ fun WelcomeScreen(navController: NavController) {
                         verticalArrangement = Arrangement.Center
                     ) {
                         Text(
-                            text = "Re-Home and Adopt a Pet in India Every Pet Deserves a Good Home.
-#Adoptlove",
+                            text = """Re-Home and Adopt a Pet in India
+Every Pet Deserves a Good Home.
+#Adoptlove""",
                             fontFamily = CanvaSansFamily,
                             fontSize = 18.sp,
                             textAlign = TextAlign.Center,
