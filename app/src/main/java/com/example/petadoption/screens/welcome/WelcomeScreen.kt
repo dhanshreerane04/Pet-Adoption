@@ -1,46 +1,45 @@
 package com.example.petadoption.screens.welcome
 
+import androidx.compose.animation.*
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.*
-import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material3.Button
-import androidx.compose.material3.ButtonDefaults
-import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Surface
-import androidx.compose.material3.Text
-import androidx.compose.runtime.Composable
+import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.material3.*
+import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.painterResource
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.navigation.NavController
 import com.example.petadoption.R
-import com.example.petadoption.navigation.Routes
+import com.example.petadoption.screens.home.HomeScreen
 import com.example.petadoption.ui.theme.BoxOrange
 import com.example.petadoption.ui.theme.CanvaSansFamily
 import com.example.petadoption.ui.theme.DarkOrange
-import com.example.petadoption.ui.theme.LightBlueGray
-import com.example.petadoption.ui.theme.MoreSugarFontFamily
 
 @Composable
 fun WelcomeScreen(navController: NavController) {
-    Box(modifier = Modifier.fillMaxSize()) {
-        // Centered orange square with content
-        Box(
-            modifier = Modifier
-                .align(Alignment.TopCenter)
-                .offset(y = 0.dp)
-                .size(450.dp)
-                .background(BoxOrange)
-                .padding(70.dp),
-            contentAlignment = Alignment.Center
-        ) {
+    var showHomeContent by remember { mutableStateOf(false) }
+
+    LazyColumn(
+        modifier = Modifier
+            .fillMaxSize()
+            .padding(16.dp),
+        horizontalAlignment = Alignment.CenterHorizontally
+    ) {
+        // ROW 1 → Orange Box
+        item {
+            Box(
+                modifier = Modifier
+                    .size(450.dp)
+                    .background(BoxOrange)
+                    .padding(70.dp),
+                contentAlignment = Alignment.Center
+            ) {
                 Box(modifier = Modifier.fillMaxSize()) {
                     Image(
                         painter = painterResource(id = R.drawable.dog),
@@ -83,7 +82,7 @@ fun WelcomeScreen(navController: NavController) {
                         Spacer(modifier = Modifier.height(32.dp))
 
                         Button(
-                            onClick = { navController.navigate(Routes.HOME) },
+                            onClick = { showHomeContent = true },
                             shape = MaterialTheme.shapes.medium,
                             colors = ButtonDefaults.buttonColors(containerColor = Color.White)
                         ) {
@@ -97,5 +96,23 @@ fun WelcomeScreen(navController: NavController) {
                     }
                 }
             }
+
+            Spacer(modifier = Modifier.height(24.dp))
         }
+
+        // ROW 2 → HomeScreen with bottom-to-top animation
+        item {
+            AnimatedVisibility(
+                visible = showHomeContent,
+                enter = slideInVertically(
+                    initialOffsetY = { it } // slide in from bottom
+                ) + fadeIn(),
+                exit = fadeOut() + slideOutVertically(
+                    targetOffsetY = { it } // slide out to bottom
+                )
+            ) {
+                HomeScreen(navController)
+            }
+        }
+    }
 }
