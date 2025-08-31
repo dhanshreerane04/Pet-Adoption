@@ -40,16 +40,16 @@ import com.example.petadoption.ui.theme.MoreSugarFontFamily
 fun WelcomeScreen(navController: NavController) {
     var showCategoryContent by remember { mutableStateOf(false) }
 
-    Box(modifier = Modifier.fillMaxSize()) {
+    Column(modifier = Modifier.fillMaxSize()) {
         // Centered orange square with content
         Box(
             modifier = Modifier
-                .align(Alignment.TopCenter)
                 .padding(top = 20.dp)
                 .size(450.dp)
                // .clip(RoundedCornerShape(16.dp))
                 .background(BoxOrange)
-                .padding(70.dp),
+                .padding(70.dp)
+                .align(Alignment.CenterHorizontally), // Align horizontally within the Column
             contentAlignment = Alignment.Center
         ) {
                 Box(modifier = Modifier.fillMaxSize()) {
