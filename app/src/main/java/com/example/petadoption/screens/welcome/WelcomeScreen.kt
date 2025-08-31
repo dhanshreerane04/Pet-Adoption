@@ -30,40 +30,18 @@ import com.example.petadoption.ui.theme.MoreSugarFontFamily
 
 @Composable
 fun WelcomeScreen(navController: NavController) {
-    Surface(modifier = Modifier.fillMaxSize(), color = LightBlueGray) {
-        Box(modifier = Modifier.fillMaxSize()) {
-            // Logo and Title in the top left corner
-            Row(
-                modifier = Modifier
-                    .align(Alignment.TopStart)
-                    .padding(16.dp),
-                verticalAlignment = Alignment.CenterVertically
-            ) {
-                Image(
-                    painter = painterResource(id = R.drawable.app_logo),
-                    contentDescription = "App Logo",
-                    modifier = Modifier.size(70.dp)
-                )
-                Spacer(modifier = Modifier.width(8.dp))
-                Text(
-                    text = "Ado-pet",
-                    fontFamily = MoreSugarFontFamily,
-                    fontSize = 26.sp,
-                    fontWeight = FontWeight.Normal,
-                    color = DarkOrange
-                )
-            }
-
-            // Centered orange square with content
-            Box(
-                modifier = Modifier
-                    .align(Alignment.Center)
-                    .size(450.dp)
-                   // .clip(RoundedCornerShape(16.dp))
-                    .background(BoxOrange)
-                    .padding(70.dp),
-                contentAlignment = Alignment.Center
-            ) {
+    Box(modifier = Modifier.fillMaxSize()) {
+        // Centered orange square with content
+        Box(
+            modifier = Modifier
+                .align(Alignment.Center)
+                .offset(y = -50.dp)
+                .size(450.dp)
+               // .clip(RoundedCornerShape(16.dp))
+                .background(BoxOrange)
+                .padding(70.dp),
+            contentAlignment = Alignment.Center
+        ) {
                 Box(modifier = Modifier.fillMaxSize()) {
                     Image(
                         painter = painterResource(id = R.drawable.dog),
@@ -96,9 +74,9 @@ fun WelcomeScreen(navController: NavController) {
                         verticalArrangement = Arrangement.Center
                     ) {
                         Text(
-                            text = "Re-Home and Adopt a Pet in India\nEvery Pet Deserves a Good Home.\n#Adoptlove",
+                            text = "Re-Home and Adopt a Pet in India Every Pet Deserves a Good Home.\n#Adoptlove",
                             fontFamily = CanvaSansFamily,
-                            fontSize = 16.sp,
+                            fontSize = 18.sp,
                             textAlign = TextAlign.Center,
                             color = Color.White
                         )
