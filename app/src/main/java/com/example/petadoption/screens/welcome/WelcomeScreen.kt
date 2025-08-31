@@ -57,7 +57,7 @@ fun WelcomeScreen(navController: NavController) {
             Box(
                 modifier = Modifier
                     .align(Alignment.Center)
-                    .size(520.dp)
+                    .size(450.dp)
                    // .clip(RoundedCornerShape(16.dp))
                     .background(BoxOrange)
                     .padding(70.dp),
@@ -68,25 +68,25 @@ fun WelcomeScreen(navController: NavController) {
                         painter = painterResource(id = R.drawable.dog),
                         contentDescription = "Dog",
                         modifier = Modifier
-                            .size(100.dp)
+                            .size(120.dp)
                             .align(Alignment.TopStart)
-                            .offset(x = (-20).dp, y = (-20).dp)
+                            .offset(x = (-75).dp, y = (-60).dp)
                     )
                     Image(
                         painter = painterResource(id = R.drawable.cat),
                         contentDescription = "Cat",
                         modifier = Modifier
-                            .size(100.dp)
+                            .size(120.dp)
                             .align(Alignment.BottomEnd)
-                            .offset(x = 20.dp, y = 20.dp)
+                            .offset(x = 75.dp, y = 60.dp)
                     )
                     Image(
                         painter = painterResource(id = R.drawable.paw),
                         contentDescription = "Paw",
                         modifier = Modifier
-                            .size(80.dp)
+                            .size(120.dp)
                             .align(Alignment.BottomStart)
-                            .offset(x = (-20).dp, y = 20.dp)
+                            .offset(x = (-70).dp, y = 75.dp)
                     )
 
                     Column(
@@ -96,6 +96,7 @@ fun WelcomeScreen(navController: NavController) {
                     ) {
                         Text(
                             text = "Re-Home and Adopt a Pet in India\nEvery Pet Deserves a Good Home.\n#Adoptlove",
+                            fontFamily = CanvaSansFamily,
                             fontSize = 16.sp,
                             textAlign = TextAlign.Center,
                             color = Color.White

@@ -15,6 +15,10 @@ val MoreSugarFontFamily = FontFamily(
     Font(R.font.more_sugar_extras, FontWeight.Bold) // Assuming 'Extras' is the bold version
 )
 
+val CanvaSansFamily = FontFamily(
+    Font(R.font.canva_sans_bold, FontWeight.Bold)
+)
+
 // Set of Material typography styles to start with
 val Typography = Typography(
     bodyLarge = TextStyle(
