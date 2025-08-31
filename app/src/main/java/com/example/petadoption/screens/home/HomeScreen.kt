@@ -2,6 +2,7 @@ package com.example.petadoption.screens.home
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Text
@@ -12,10 +13,12 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import androidx.navigation.NavController
+import com.example.petadoption.navigation.Routes
 import com.example.petadoption.ui.theme.DarkOrange
 
 @Composable
-fun HomeScreen() {
+fun HomeScreen(navController: NavController) {
     Column(
         modifier = Modifier
             .fillMaxSize()
@@ -42,18 +45,19 @@ fun HomeScreen() {
             modifier = Modifier.fillMaxWidth(),
             horizontalArrangement = Arrangement.SpaceEvenly
         ) {
-            CategoryCard(text = "DOG")
-            CategoryCard(text = "Cat")
+            CategoryCard(text = "DOG", navController = navController)
+            CategoryCard(text = "Cat", navController = navController)
         }
     }
 }
 
 @Composable
-fun CategoryCard(text: String) {
+fun CategoryCard(text: String, navController: NavController) {
     Box(
         modifier = Modifier
             .size(150.dp)
             .border(2.dp, Color.Black, RoundedCornerShape(16.dp))
+            .clickable { navController.navigate(Routes.PET_LIST.replace("{category}", text)) }
             .padding(16.dp),
         contentAlignment = Alignment.Center
     ) {

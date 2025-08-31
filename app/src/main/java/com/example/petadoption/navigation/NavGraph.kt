@@ -5,11 +5,14 @@ import androidx.compose.animation.slideInVertically
 import androidx.compose.animation.slideOutVertically
 import androidx.compose.animation.togetherWith
 import androidx.compose.runtime.Composable
+import androidx.navigation.NavType
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
+import androidx.navigation.navArgument
 import com.example.petadoption.screens.details.DetailsScreen
 import com.example.petadoption.screens.home.HomeScreen
+import com.example.petadoption.screens.petlist.PetListScreen
 import com.example.petadoption.screens.welcome.WelcomeScreen
 
 @Composable
@@ -27,7 +30,14 @@ fun NavGraph() {
             WelcomeScreen(navController = navController)
         }
         composable(Routes.HOME) {
-            HomeScreen()
+            HomeScreen(navController = navController)
+        }
+        composable(
+            route = Routes.PET_LIST,
+            arguments = listOf(navArgument("category") { type = NavType.StringType; nullable = true })
+        ) {
+            val category = backStackEntry.arguments?.getString("category")
+            PetListScreen(category = category)
         }
         composable(Routes.DETAILS) {
             DetailsScreen()
