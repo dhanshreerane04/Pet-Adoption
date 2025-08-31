@@ -81,7 +81,7 @@ fun PetListItem(pet: Pet, navController: NavController) {
                 painter = painterResource(id = pet.imageUrl),
                 contentDescription = pet.name,
                 modifier = Modifier
-                    .size(80.dp)
+                    .size(70.dp)
                     .clip(RoundedCornerShape(8.dp))
                     .background(BoxOrange)
             )
