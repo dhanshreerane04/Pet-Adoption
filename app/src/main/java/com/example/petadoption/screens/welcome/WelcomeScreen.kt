@@ -4,7 +4,6 @@ import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.slideInVertically
 import androidx.compose.animation.slideOutVertically
 import androidx.compose.foundation.Image
-import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Button
@@ -44,6 +43,7 @@ fun WelcomeScreen(navController: NavController) {
         // Centered orange square with content
         Box(
             modifier = Modifier
+                .weight(1f) // Give it weight to share space
                 .padding(top = 20.dp)
                 .size(450.dp)
                // .clip(RoundedCornerShape(16.dp))
@@ -116,6 +116,7 @@ Every Pet Deserves a Good Home.
         // Animated content for category selection
         AnimatedVisibility(
             visible = showCategoryContent,
+            modifier = Modifier.weight(1f), // Give it weight to share space
             enter = slideInVertically(initialOffsetY = { it }),
             exit = slideOutVertically(targetOffsetY = { it })
         ) {
