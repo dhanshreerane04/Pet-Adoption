@@ -23,6 +23,7 @@ import androidx.navigation.NavController
 import com.example.petadoption.R
 import com.example.petadoption.navigation.Routes
 import com.example.petadoption.ui.theme.BoxOrange
+import com.example.petadoption.ui.theme.CanvaSansFamily
 import com.example.petadoption.ui.theme.DarkOrange
 import com.example.petadoption.ui.theme.LightBlueGray
 import com.example.petadoption.ui.theme.MoreSugarFontFamily
