@@ -34,8 +34,8 @@ fun WelcomeScreen(navController: NavController) {
         // Centered orange square with content
         Box(
             modifier = Modifier
-                .align(Alignment.TopCenter)
-                .padding(top = 20.dp)
+                .align(Alignment.Center)
+                .offset(y = -50.dp)
                 .size(450.dp)
                // .clip(RoundedCornerShape(16.dp))
                 .background(BoxOrange)
@@ -99,5 +99,4 @@ fun WelcomeScreen(navController: NavController) {
                 }
             }
         }
-    }
 }
