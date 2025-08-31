@@ -35,7 +35,7 @@ fun NavGraph() {
         composable(
             route = Routes.PET_LIST,
             arguments = listOf(navArgument("category") { type = NavType.StringType; nullable = true })
-        ) {
+        ) { backStackEntry ->
             val category = backStackEntry.arguments?.getString("category")
             PetListScreen(category = category)
         }
