@@ -59,7 +59,7 @@ fun WelcomeScreen(navController: NavController) {
                     .align(Alignment.Center)
                     .size(520.dp)
                    // .clip(RoundedCornerShape(16.dp))
-                    .background(OrangePrimary)
+                    .background(DarkOrange)
                     .padding(70.dp),
                 contentAlignment = Alignment.Center
             ) {
@@ -70,6 +70,7 @@ fun WelcomeScreen(navController: NavController) {
                         modifier = Modifier
                             .size(100.dp)
                             .align(Alignment.TopStart)
+                            .offset(x = (-20).dp, y = (-20).dp)
                     )
                     Image(
                         painter = painterResource(id = R.drawable.cat),
@@ -77,6 +78,7 @@ fun WelcomeScreen(navController: NavController) {
                         modifier = Modifier
                             .size(100.dp)
                             .align(Alignment.BottomEnd)
+                            .offset(x = 20.dp, y = 20.dp)
                     )
                     Image(
                         painter = painterResource(id = R.drawable.paw),
@@ -84,6 +86,7 @@ fun WelcomeScreen(navController: NavController) {
                         modifier = Modifier
                             .size(80.dp)
                             .align(Alignment.BottomStart)
+                            .offset(x = (-20).dp, y = 20.dp)
                     )
 
                     Column(
