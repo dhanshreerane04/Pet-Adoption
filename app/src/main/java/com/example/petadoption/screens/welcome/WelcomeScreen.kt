@@ -34,10 +34,9 @@ fun WelcomeScreen(navController: NavController) {
         // Centered orange square with content
         Box(
             modifier = Modifier
-                .align(Alignment.Center)
-                .offset(y = -50.dp)
+                .align(Alignment.TopCenter)
+                .offset(y = 0.dp)
                 .size(450.dp)
-               // .clip(RoundedCornerShape(16.dp))
                 .background(BoxOrange)
                 .padding(70.dp),
             contentAlignment = Alignment.Center
@@ -63,7 +62,7 @@ fun WelcomeScreen(navController: NavController) {
                         painter = painterResource(id = R.drawable.paw),
                         contentDescription = "Paw",
                         modifier = Modifier
-                            .size(120.dp)
+                            .size(80.dp)
                             .align(Alignment.BottomStart)
                             .offset(x = (-70).dp, y = 75.dp)
                     )
