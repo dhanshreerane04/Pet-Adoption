@@ -2,9 +2,18 @@ package com.example.petadoption.ui.theme
 
 import androidx.compose.material3.Typography
 import androidx.compose.ui.text.TextStyle
+import androidx.compose.ui.text.font.Font
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.sp
+import com.example.petadoption.R
+
+// Define the custom font family
+val MoreSugarFontFamily = FontFamily(
+    Font(R.font.more_sugar_thin, FontWeight.Thin),
+    Font(R.font.more_sugar_regular, FontWeight.Normal),
+    Font(R.font.more_sugar_extras, FontWeight.Bold) // Assuming 'Extras' is the bold version
+)
 
 // Set of Material typography styles to start with
 val Typography = Typography(

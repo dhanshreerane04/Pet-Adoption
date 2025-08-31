@@ -24,6 +24,7 @@ import com.example.petadoption.R
 import com.example.petadoption.navigation.Routes
 import com.example.petadoption.ui.theme.DarkOrange
 import com.example.petadoption.ui.theme.LightBlueGray
+import com.example.petadoption.ui.theme.MoreSugarFontFamily
 import com.example.petadoption.ui.theme.OrangePrimary
 
 @Composable
@@ -40,12 +41,13 @@ fun WelcomeScreen(navController: NavController) {
                 Image(
                     painter = painterResource(id = R.drawable.app_logo),
                     contentDescription = "App Logo",
-                    modifier = Modifier.size(48.dp)
+                    modifier = Modifier.size(70.dp)
                 )
                 Spacer(modifier = Modifier.width(8.dp))
                 Text(
                     text = "Ado-pet",
-                    fontSize = 24.sp,
+                    fontFamily = MoreSugarFontFamily,
+                    fontSize = 26.sp,
                     fontWeight = FontWeight.Bold,
                     color = DarkOrange
                 )
