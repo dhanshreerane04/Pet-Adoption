@@ -27,8 +27,7 @@ fun WelcomeScreen(navController: NavController) {
 
     LazyColumn(
         modifier = Modifier
-            .fillMaxSize()
-            .padding(16.dp),
+            .fillMaxSize(),
         horizontalAlignment = Alignment.CenterHorizontally
     ) {
         // ROW 1 → Orange Box

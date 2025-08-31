@@ -51,7 +51,7 @@ fun HomeScreen(navController: NavController) {
             horizontalArrangement = Arrangement.SpaceEvenly
         ) {
             CategoryCard(text = "DOG", imageRes = R.drawable.dog, navController = navController)
-            CategoryCard(text = "Cat", imageRes = R.drawable.cat, navController = navController)
+            CategoryCard(text = "CAT", imageRes = R.drawable.cat, navController = navController)
         }
     }
 }
