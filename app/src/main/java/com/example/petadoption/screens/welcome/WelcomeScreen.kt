@@ -57,35 +57,61 @@ fun WelcomeScreen(navController: NavController) {
             Box(
                 modifier = Modifier
                     .align(Alignment.Center)
-                    .clip(RoundedCornerShape(16.dp))
+                    .size(520.dp)
+                   // .clip(RoundedCornerShape(16.dp))
                     .background(OrangePrimary)
-                    .padding(32.dp),
+                    .padding(70.dp),
                 contentAlignment = Alignment.Center
             ) {
-                Column(
-                    horizontalAlignment = Alignment.CenterHorizontally,
-                    verticalArrangement = Arrangement.Center
-                ) {
-                    Text(
-                        text = "Re-Home and Adopt a Pet in India\nEvery Pet Deserves a Good Home.\n#Adoptlove",
-                        fontSize = 16.sp,
-                        textAlign = TextAlign.Center,
-                        color = Color.White
+                Box(modifier = Modifier.fillMaxSize()) {
+                    Image(
+                        painter = painterResource(id = R.drawable.dog),
+                        contentDescription = "Dog",
+                        modifier = Modifier
+                            .size(100.dp)
+                            .align(Alignment.TopStart)
+                    )
+                    Image(
+                        painter = painterResource(id = R.drawable.cat),
+                        contentDescription = "Cat",
+                        modifier = Modifier
+                            .size(100.dp)
+                            .align(Alignment.BottomEnd)
+                    )
+                    Image(
+                        painter = painterResource(id = R.drawable.paw),
+                        contentDescription = "Paw",
+                        modifier = Modifier
+                            .size(80.dp)
+                            .align(Alignment.BottomStart)
                     )
 
-                    Spacer(modifier = Modifier.height(32.dp))
-
-                    Button(
-                        onClick = { navController.navigate(Routes.HOME) },
-                        shape = MaterialTheme.shapes.medium,
-                        colors = ButtonDefaults.buttonColors(containerColor = Color.White)
+                    Column(
+                        modifier = Modifier.align(Alignment.Center),
+                        horizontalAlignment = Alignment.CenterHorizontally,
+                        verticalArrangement = Arrangement.Center
                     ) {
                         Text(
-                            text = "Adopt a pet",
-                            fontSize = 18.sp,
-                            color = DarkOrange,
-                            modifier = Modifier.padding(horizontal = 24.dp, vertical = 4.dp)
+                            text = "Re-Home and Adopt a Pet in India\nEvery Pet Deserves a Good Home.\n#Adoptlove",
+                            fontSize = 16.sp,
+                            textAlign = TextAlign.Center,
+                            color = Color.White
                         )
+
+                        Spacer(modifier = Modifier.height(32.dp))
+
+                        Button(
+                            onClick = { navController.navigate(Routes.HOME) },
+                            shape = MaterialTheme.shapes.medium,
+                            colors = ButtonDefaults.buttonColors(containerColor = Color.White)
+                        ) {
+                            Text(
+                                text = "Adopt a pet",
+                                fontSize = 18.sp,
+                                color = DarkOrange,
+                                modifier = Modifier.padding(horizontal = 24.dp, vertical = 4.dp)
+                            )
+                        }
                     }
                 }
             }
