@@ -5,46 +5,26 @@ import androidx.compose.animation.slideInVertically
 import androidx.compose.animation.slideOutVertically
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
-import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.height
-import androidx.compose.foundation.layout.offset
-import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.layout.Spacer
-import androidx.compose.foundation.layout.width
-import androidx.compose.foundation.layout.weight
+import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
-import androidx.compose.runtime.Composable
-import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.remember
-import androidx.compose.runtime.setValue
+import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.painterResource
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.navigation.NavController
 import com.example.petadoption.R
-import com.example.petadoption.navigation.Routes
 import com.example.petadoption.screens.category.CategorySelectionContent
 import com.example.petadoption.ui.theme.BoxOrange
 import com.example.petadoption.ui.theme.CanvaSansFamily
 import com.example.petadoption.ui.theme.DarkOrange
-import com.example.petadoption.ui.theme.LightBlueGray
-import com.example.petadoption.ui.theme.MoreSugarFontFamily
 
 @Composable
 fun WelcomeScreen(navController: NavController) {
@@ -54,10 +34,8 @@ fun WelcomeScreen(navController: NavController) {
         // Centered orange square with content
         Box(
             modifier = Modifier
-                .weight(1f) // Give it weight to share space
                 .padding(top = 20.dp)
-                .size(450.dp)
-               // .clip(RoundedCornerShape(16.dp))
+                .fillMaxWidth() // better than fixed size if you want responsive UI
                 .background(BoxOrange)
                 .padding(70.dp)
                 .align(Alignment.CenterHorizontally), // Align horizontally within the Column
@@ -122,15 +100,17 @@ Every Pet Deserves a Good Home.
                     }
                 }
             }
-        }
+        )
+
+        Spacer(modifier = Modifier.height(16.dp)) // Spacer between box and category content
 
         // Animated content for category selection
         AnimatedVisibility(
             visible = showCategoryContent,
-            modifier = Modifier.weight(1f), // Give it weight to share space
             enter = slideInVertically(initialOffsetY = { it }),
             exit = slideOutVertically(targetOffsetY = { it })
         ) {
             CategorySelectionContent(navController = navController)
         }
     }
+}
