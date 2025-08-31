@@ -35,6 +35,7 @@ fun WelcomeScreen(navController: NavController) {
         Box(
             modifier = Modifier
                 .align(Alignment.TopCenter)
+                .padding(top = 20.dp)
                 .size(450.dp)
                // .clip(RoundedCornerShape(16.dp))
                 .background(BoxOrange)
@@ -73,8 +74,7 @@ fun WelcomeScreen(navController: NavController) {
                         verticalArrangement = Arrangement.Center
                     ) {
                         Text(
-                            text = "Re-Home and Adopt a Pet in India Every Pet Deserves a Good Home.
-#Adoptlove",
+                            text = "Re-Home and Adopt a Pet in India Every Pet Deserves a Good Home.\n#Adoptlove",
                             fontFamily = CanvaSansFamily,
                             fontSize = 18.sp,
                             textAlign = TextAlign.Center,
@@ -100,3 +100,4 @@ fun WelcomeScreen(navController: NavController) {
             }
         }
     }
+}

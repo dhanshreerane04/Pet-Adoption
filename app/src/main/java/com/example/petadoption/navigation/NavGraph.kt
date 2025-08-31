@@ -11,6 +11,7 @@ import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
 import androidx.navigation.navArgument
 import com.example.petadoption.screens.details.DetailsScreen
+import com.example.petadoption.screens.home.HomeScreen
 import com.example.petadoption.screens.petlist.PetListScreen
 import com.example.petadoption.screens.welcome.WelcomeScreen
 
@@ -27,6 +28,9 @@ fun NavGraph() {
     ) {
         composable(Routes.WELCOME) {
             WelcomeScreen(navController = navController)
+        }
+        composable(Routes.HOME) {
+            HomeScreen(navController = navController)
         }
         composable(
             route = Routes.PET_LIST,
