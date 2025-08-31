@@ -23,30 +23,31 @@ import androidx.navigation.NavController
 import com.example.petadoption.R
 import com.example.petadoption.navigation.Routes
 import com.example.petadoption.ui.theme.DarkOrange
+import com.example.petadoption.ui.theme.LightBlueGray
 import com.example.petadoption.ui.theme.OrangePrimary
 
 @Composable
 fun WelcomeScreen(navController: NavController) {
-    Surface(modifier = Modifier.fillMaxSize(), color = Color.White) {
+    Surface(modifier = Modifier.fillMaxSize(), color = LightBlueGray) {
         Box(modifier = Modifier.fillMaxSize()) {
-            // Logo and Title in the top right corner
+            // Logo and Title in the top left corner
             Row(
                 modifier = Modifier
-                    .align(Alignment.TopEnd)
+                    .align(Alignment.TopStart)
                     .padding(16.dp),
                 verticalAlignment = Alignment.CenterVertically
             ) {
+                Image(
+                    painter = painterResource(id = R.drawable.app_logo),
+                    contentDescription = "App Logo",
+                    modifier = Modifier.size(48.dp)
+                )
+                Spacer(modifier = Modifier.width(8.dp))
                 Text(
                     text = "Ado-pet",
                     fontSize = 24.sp,
                     fontWeight = FontWeight.Bold,
                     color = DarkOrange
-                )
-                Spacer(modifier = Modifier.width(8.dp))
-                Image(
-                    painter = painterResource(id = R.drawable.app_logo),
-                    contentDescription = "App Logo",
-                    modifier = Modifier.size(48.dp)
                 )
             }
 
