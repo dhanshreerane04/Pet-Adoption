@@ -1,0 +1,57 @@
+Project Context & Initial Setup:
+*   Understood your Android project structure.
+*   Added Jetpack Navigation dependency (`androidx.navigation:navigation-compose`).
+*   Created core app structure: `data`, `navigation`, `screens` packages.
+*   Defined `Pet` data class (`data/Pet.kt`).
+*   Created placeholder screens: `HomeScreen.kt`, `DetailsScreen.kt`.
+*   Set up basic navigation routes (`navigation/Routes.kt`) and graph (`navigation/NavGraph.kt`).
+*   Modified `MainActivity.kt` to use the `NavGraph`.
+*   **Git Initialization:** Initialized a Git repository and performed the first commit (`feat: Initial project setup with navigation and basic structure`).
+*   **User Preference:** Saved your preference to commit after every code change.
+
+**Welcome Screen (`WelcomeScreen.kt`) Development:**
+*   **Theme & Colors:** Analyzed `theme_image.png` to extract colors.
+    *   Added `OrangePrimary`, `DarkOrange`, `BoxOrange`, `LightBlueGray`, `WhiteText`, `DarkText` to `ui/theme/Color.kt`.
+    *   Applied new colors to `ui/theme/Theme.kt` (light and dark schemes, disabled dynamic color).
+*   **Layout:** Created `screens/welcome/WelcomeScreen.kt` as the first page.
+    *   Initial layout: Logo, "Ado-pet" title, slogan, "Adopt a pet" button.
+    *   **Refinement 1:** Changed background to white, centered orange square with content, logo/title to top-right.
+    *   **Refinement 2:** Changed background to `LightBlueGray` (to match logo), moved logo/title to top-left.
+*   **Custom Fonts:**
+    *   Instructed you to add "More Sugar" and "Canva Sans Bold" font files to `app/src/main/res/font/`.
+    *   Renamed font files to follow Android conventions (e.g., `more_sugar_regular.ttf`, `canva_sans_bold.otf`).
+    *   Defined `MoreSugarFontFamily` and `CanvaSansFamily` in `ui/theme/Type.kt`.
+    *   Applied `MoreSugarFontFamily` (regular weight) to "Ado-pet" text.
+    *   Applied `CanvaSansFamily` to the slogan text inside the orange box.
+
+**Core App Structure & Navigation Refactoring:**
+*   **Persistent Header:**
+    *   Created `ui/components/TopHeader.kt` for the persistent logo and "Ado-pet" title.
+    *   Modified `MainActivity.kt` to display `TopHeader` above the `NavGraph`.
+    *   Removed the header `Row` from `WelcomeScreen.kt` (as it's now handled globally).
+*   **Navigation Flow:**
+    *   Redesigned `HomeScreen.kt` to be the **category selection screen** (Dog/Cat options) based on `after_scroll_page.png`.
+    *   Created `screens/petlist/PetListScreen.kt` to display the actual list of pets.
+    *   Updated `navigation/Routes.kt` to include `PET_LIST` and `DETAILS` with arguments.
+    *   Updated `navigation/NavGraph.kt` to handle `PET_LIST` and `DETAILS` routes, pass `navController`, and added smooth slide-up/down navigation animations.
+
+**Pet List (`PetListScreen.kt`) & Details (`DetailsScreen.kt`) Development:**
+*   **Data Refactor:** Moved `dummyPets` data from `PetListScreen.kt` to `data/PetDataSource.kt` for shared access.
+*   **PetListScreen Styling & Functionality:**
+    *   Implemented filtering of pets based on selected category (Dog/Cat).
+    *   Updated `Pet` data class (`data/Pet.kt`) to use `Int` for `imageUrl` (resource ID).
+    *   Updated `PetDataSource.kt` to use `R.drawable.dog` and `R.drawable.cat` for dummy pet images.
+    *   Displayed actual `dog.png` and `cat.png` images in `PetListItem` instead of placeholders.
+    *   Styled `PetListItem` cards with `CardBackground` and photo boxes with `BoxOrange`.
+    *   Styled "Pets in category" text with `CanvaSansFamily` and the category name (DOG/CAT) with `MoreSugarFontFamily` (regular, `BoxOrange`).
+    *   Applied same image box and scaling logic to `PetListItem` in `PetListScreen`.
+
+**Error Resolution & Debugging:**
+*   **`Unresolved reference 'font'` (in `Type.kt`):** Fixed by renaming `app/src/main/res/Font` to `app/src/main/res/font` (lowercase).
+*   **`Syntax error: Expecting a top level declaration` (in `WelcomeScreen.kt`):** Fixed by removing an extra closing brace `}` at the end of the file (multiple attempts, eventually by overwriting the file).
+*   **`Unresolved reference 'backStackEntry'` (in `NavGraph.kt`):** Fixed by adding the missing `backStackEntry ->` parameter to the `composable` lambda.
+*   **`No value passed for parameter 'navController'` (in `NavGraph.kt`):** Fixed by passing `navController = navController` to `PetListScreen` call in `NavGraph.kt`.
+*   **`Unresolved reference 'offset'` (in `TopHeader.kt`):** Fixed by correcting the import statement for `offset` modifier to `import androidx.compose.ui.Modifier.offset`.
+*   **`Unresolved reference 'ContentScale'` (in `PetListScreen.kt`):** Fixed by adding the missing import `import androidx.compose.ui.layout.ContentScale`.
+
+**All changes have been committed to your Git repository.**
