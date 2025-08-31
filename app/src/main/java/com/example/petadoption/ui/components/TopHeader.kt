@@ -6,6 +6,7 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
+import androidx.compose.ui.Modifier.Companion.offset
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
@@ -27,7 +28,7 @@ fun TopHeader() {
         Image(
             painter = painterResource(id = R.drawable.app_logo),
             contentDescription = "App Logo",
-            modifier = Modifier.size(70.dp)
+            modifier = Modifier.size(70.dp).offset(x = 0.dp, y = 0.dp)
         )
         Spacer(modifier = Modifier.width(8.dp))
         Text(
