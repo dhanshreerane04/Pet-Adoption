@@ -1,8 +1,5 @@
 package com.example.petadoption.screens.welcome
 
-import androidx.compose.animation.AnimatedVisibility
-import androidx.compose.animation.slideInVertically
-import androidx.compose.animation.slideOutVertically
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.*
@@ -13,10 +10,6 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.remember
-import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -29,7 +22,6 @@ import androidx.compose.ui.unit.sp
 import androidx.navigation.NavController
 import com.example.petadoption.R
 import com.example.petadoption.navigation.Routes
-import com.example.petadoption.screens.category.CategorySelectionContent
 import com.example.petadoption.ui.theme.BoxOrange
 import com.example.petadoption.ui.theme.CanvaSansFamily
 import com.example.petadoption.ui.theme.DarkOrange
@@ -38,14 +30,11 @@ import com.example.petadoption.ui.theme.MoreSugarFontFamily
 
 @Composable
 fun WelcomeScreen(navController: NavController) {
-    var showCategoryContent by remember { mutableStateOf(false) }
-
     Box(modifier = Modifier.fillMaxSize()) {
         // Centered orange square with content
         Box(
             modifier = Modifier
                 .align(Alignment.TopCenter)
-                .padding(top = 20.dp)
                 .size(450.dp)
                // .clip(RoundedCornerShape(16.dp))
                 .background(BoxOrange)
@@ -96,8 +85,7 @@ Every Pet Deserves a Good Home.
                         Spacer(modifier = Modifier.height(32.dp))
 
                         Button(
-                            onClick = { showCategoryContent = true },
-                            enabled = !showCategoryContent,
+                            onClick = { navController.navigate(Routes.HOME) },
                             shape = MaterialTheme.shapes.medium,
                             colors = ButtonDefaults.buttonColors(containerColor = Color.White)
                         ) {
@@ -112,14 +100,4 @@ Every Pet Deserves a Good Home.
                 }
             }
         }
-
-        // Animated content for category selection
-        AnimatedVisibility(
-            visible = showCategoryContent,
-            enter = slideInVertically(initialOffsetY = { it }),
-            exit = slideOutVertically(targetOffsetY = { it })
-        ) {
-            CategorySelectionContent(navController = navController)
-        }
     }
-}
