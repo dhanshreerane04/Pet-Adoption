@@ -29,7 +29,9 @@ fun NavGraph() {
         composable(Routes.WELCOME) {
             WelcomeScreen(navController = navController)
         }
-        
+        composable(Routes.HOME) {
+            HomeScreen(navController = navController)
+        }
         composable(
             route = Routes.PET_LIST,
             arguments = listOf(navArgument("category") { type = NavType.StringType; nullable = true })
