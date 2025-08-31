@@ -39,7 +39,7 @@ import androidx.compose.ui.unit.sp
 import androidx.navigation.NavController
 import com.example.petadoption.R
 import com.example.petadoption.navigation.Routes
-import com.example.petadoption.screens.category.CategorySelectionContent
+import com.example.petadoption.screens.home.HomeScreen
 import com.example.petadoption.ui.theme.BoxOrange
 import com.example.petadoption.ui.theme.CanvaSansFamily
 import com.example.petadoption.ui.theme.DarkOrange
@@ -49,8 +49,14 @@ import com.example.petadoption.ui.theme.MoreSugarFontFamily
 @Composable
 fun WelcomeScreen(navController: NavController) {
     var showCategoryContent by remember { mutableStateOf(false) }
+    var showWelcomeSection by remember { mutableStateOf(true) }
 
-    Column(modifier = Modifier.fillMaxSize()) {
+    AnimatedVisibility(
+        visible = showWelcomeSection,
+        enter = slideInVertically(initialOffsetY = { 0 }), // Appear from top
+        exit = slideOutVertically(targetOffsetY = { -it }) // Slide out to top
+    ) {
+        Column(modifier = Modifier.fillMaxSize()) {
         // Centered orange square with content
         Box(
             modifier = Modifier

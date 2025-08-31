@@ -62,7 +62,7 @@ fun CategoryCard(text: String, imageRes: Int, navController: NavController) {
         modifier = Modifier
             .size(150.dp)
             .background(BoxOrange, RoundedCornerShape(16.dp))
-            .clickable { navController.navigate(Routes.PET_LIST.replace("{category}", text)) }
+            .clickable { onCategorySelected(text) }
             .padding(16.dp),
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.Center
@@ -78,6 +78,10 @@ fun CategoryCard(text: String, imageRes: Int, navController: NavController) {
             fontSize = 22.sp,
             fontFamily = MoreSugarFontFamily,
             fontWeight = FontWeight.Normal,
+            color = Color.White
+        )
+    }
+},
             color = Color.White
         )
     }
