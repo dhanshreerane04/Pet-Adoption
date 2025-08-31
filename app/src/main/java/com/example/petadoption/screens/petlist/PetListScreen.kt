@@ -17,14 +17,19 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.text.SpanStyle
+import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.unit.dp
 import androidx.navigation.NavController
 import com.example.petadoption.data.dummyPets
 import com.example.petadoption.data.Pet
 import com.example.petadoption.navigation.Routes
 import com.example.petadoption.ui.theme.BoxOrange
+import com.example.petadoption.ui.theme.CanvaSansFamily
 import com.example.petadoption.ui.theme.CardBackground
+import com.example.petadoption.ui.theme.MoreSugarFontFamily
 
 @Composable
 fun PetListScreen(category: String?, navController: NavController) {
@@ -36,7 +41,14 @@ fun PetListScreen(category: String?, navController: NavController) {
             .padding(16.dp)
     ) {
         Text(
-            text = "Pets in category: ${category ?: "All"}",
+            text = buildAnnotatedString {
+                withStyle(style = SpanStyle(fontFamily = CanvaSansFamily)) {
+                    append("Pets in category: ")
+                }
+                withStyle(style = SpanStyle(fontFamily = MoreSugarFontFamily, color = BoxOrange, fontWeight = FontWeight.Normal)) {
+                    append(category ?: "All")
+                }
+            },
             style = MaterialTheme.typography.headlineMedium,
             modifier = Modifier.padding(bottom = 16.dp)
         )
