@@ -25,9 +25,13 @@ import com.example.petadoption.ui.theme.DarkOrange
 fun WelcomeScreen(navController: NavController) {
     var showHomeContent by remember { mutableStateOf(false) }
 
+    // Trigger HomeScreen visibility automatically after composition
+    LaunchedEffect(Unit) {
+        showHomeContent = true
+    }
+
     LazyColumn(
-        modifier = Modifier
-            .fillMaxSize(),
+        modifier = Modifier.fillMaxSize(),
         horizontalAlignment = Alignment.CenterHorizontally
     ) {
         // ROW 1 → Orange Box
@@ -65,6 +69,7 @@ fun WelcomeScreen(navController: NavController) {
                             .offset(x = (-70).dp, y = 75.dp)
                     )
 
+                    // Removed the Button, kept only the text
                     Column(
                         modifier = Modifier.align(Alignment.Center),
                         horizontalAlignment = Alignment.CenterHorizontally,
@@ -77,21 +82,6 @@ fun WelcomeScreen(navController: NavController) {
                             textAlign = TextAlign.Center,
                             color = Color.White
                         )
-
-                        Spacer(modifier = Modifier.height(32.dp))
-
-                        Button(
-                            onClick = { showHomeContent = true },
-                            shape = MaterialTheme.shapes.medium,
-                            colors = ButtonDefaults.buttonColors(containerColor = Color.White)
-                        ) {
-                            Text(
-                                text = "Adopt a pet",
-                                fontSize = 18.sp,
-                                color = DarkOrange,
-                                modifier = Modifier.padding(horizontal = 24.dp, vertical = 4.dp)
-                            )
-                        }
                     }
                 }
             }
@@ -103,12 +93,8 @@ fun WelcomeScreen(navController: NavController) {
         item {
             AnimatedVisibility(
                 visible = showHomeContent,
-                enter = slideInVertically(
-                    initialOffsetY = { it } // slide in from bottom
-                ) + fadeIn(),
-                exit = fadeOut() + slideOutVertically(
-                    targetOffsetY = { it } // slide out to bottom
-                )
+                enter = slideInVertically(initialOffsetY = { it }) + fadeIn(),
+                exit = fadeOut() + slideOutVertically(targetOffsetY = { it })
             ) {
                 HomeScreen(navController)
             }
