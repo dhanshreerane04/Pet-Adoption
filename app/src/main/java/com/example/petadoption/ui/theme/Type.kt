@@ -8,11 +8,14 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.sp
 import com.example.petadoption.R
 
-// Define the custom font family
+val PoppinsFontFamily = FontFamily(
+    Font(R.font.poppins_regular, FontWeight.Normal),
+    Font(R.font.poppins_bold, FontWeight.Bold)
+)
+
 val MoreSugarFontFamily = FontFamily(
-    Font(R.font.more_sugar_thin, FontWeight.Thin),
     Font(R.font.more_sugar_regular, FontWeight.Normal),
-    Font(R.font.more_sugar_extras, FontWeight.Bold) // Assuming 'Extras' is the bold version
+    Font(R.font.more_sugar_thin, FontWeight.Thin)
 )
 
 val CanvaSansFamily = FontFamily(
@@ -22,26 +25,10 @@ val CanvaSansFamily = FontFamily(
 // Set of Material typography styles to start with
 val Typography = Typography(
     bodyLarge = TextStyle(
-        fontFamily = FontFamily.Default,
+        fontFamily = PoppinsFontFamily,
         fontWeight = FontWeight.Normal,
         fontSize = 16.sp,
         lineHeight = 24.sp,
         letterSpacing = 0.5.sp
     )
-    /* Other default text styles to override
-    titleLarge = TextStyle(
-        fontFamily = FontFamily.Default,
-        fontWeight = FontWeight.Normal,
-        fontSize = 22.sp,
-        lineHeight = 28.sp,
-        letterSpacing = 0.sp
-    ),
-    labelSmall = TextStyle(
-        fontFamily = FontFamily.Default,
-        fontWeight = FontWeight.Medium,
-        fontSize = 11.sp,
-        lineHeight = 16.sp,
-        letterSpacing = 0.5.sp
-    )
-    */
 )
