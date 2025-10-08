@@ -22,7 +22,7 @@ import com.example.petadoption.screens.welcome.WelcomeScreen
 fun NavGraph(navController: NavHostController) {
     NavHost(
         navController = navController,
-        startDestination = Routes.LOGIN,
+        startDestination = Routes.SIGNUP,
         enterTransition = { slideInVertically(initialOffsetY = { it }) },
         exitTransition = { slideOutVertically(targetOffsetY = { -it }) },
         popEnterTransition = { slideInVertically(initialOffsetY = { -it }) },

@@ -29,7 +29,7 @@ class MainActivity : ComponentActivity() {
 
                 Surface(modifier = Modifier.fillMaxSize(), color = LightBlueGray) {
                     Column {
-                        if (currentRoute != Routes.LOGIN) {
+                        if (currentRoute != Routes.LOGIN && currentRoute != Routes.SIGNUP) {
                             TopHeader()
                         }
                         NavGraph(navController = navController)
